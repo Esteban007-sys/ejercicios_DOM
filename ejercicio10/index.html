@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicio 10 - Semáforo interactivo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <main class="contenedor">
+    <span class="eldorado-badge">Ejercicio 10 · DOM</span>
+    <h1>Semáforo</h1>
+
+    <!-- Caja del semáforo con sus 3 luces apagadas por defecto -->
+    <div class="semaforo">
+      <div id="luz-roja" class="luz"></div>
+      <div id="luz-amarilla" class="luz"></div>
+      <div id="luz-verde" class="luz"></div>
+    </div>
+
+    <p id="mensaje-estado" class="estado">Selecciona una luz</p>
+
+    <div class="controles">
+      <button id="btn-rojo" class="btn rojo">Rojo</button>
+      <button id="btn-amarillo" class="btn amarillo">Amarillo</button>
+      <button id="btn-verde" class="btn verde">Verde</button>
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
