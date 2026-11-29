@@ -1,7 +1,8 @@
 # Taller: DOM y Eventos en JavaScript ⚡
 
-*Puedes ver los 15 ejercicios desplegados aquí: 
+# Puedes ver los 15 ejercicios desplegados aquí:  
 [https://esteban007-sys.github.io/ejercicios_DOM/](https://esteban007-sys.github.io/ejercicios_DOM/)
+
 Repositorio con la solución progresiva de los **15 ejercicios prácticos** de manipulación del DOM y manejo de eventos en JavaScript puro (Vanilla JS), desarrollados durante mi formación en **Riwi**
 
 Todos los proyectos están construidos únicamente con **HTML5, CSS3 y JavaScript (ES6+)**, sin frameworks ni dependencias externas.
