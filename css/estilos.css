@@ -1,0 +1,287 @@
+:root {
+  --bg-base: #0b0c10;
+  --surface-inset: #0e1017;
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --gold-bright: #ffd43b;
+  --gold-primary: #ffb800;
+  --gold-deep: #d98a00;
+  --gold-glow: rgba(255, 184, 0, 0.35);
+  --text-primary: #f8fafc;
+  --text-secondary: #9ca3af;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  color: var(--text-primary);
+  background-color: var(--bg-base);
+  background-image:
+    radial-gradient(ellipse 75% 55% at 50% -10%, rgba(255, 184, 0, 0.22), transparent 60%),
+    radial-gradient(circle at 12% 22%, rgba(255, 162, 0, 0.14), transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba(124, 58, 237, 0.16), transparent 46%),
+    radial-gradient(circle at 82% 18%, rgba(255, 212, 59, 0.09), transparent 36%),
+    linear-gradient(180deg, #10121a 0%, #0b0c10 55%, #090a0e 100%);
+  background-attachment: fixed;
+  color-scheme: dark;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 184, 0, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 184, 0, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.pagina {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 3.5rem;
+}
+
+/* Cabecera principal */
+.hero {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 3rem;
+}
+
+.eldorado-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.9rem;
+  margin-bottom: 1.15rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  background: rgba(255, 184, 0, 0.12);
+  border: 1px solid rgba(255, 184, 0, 0.32);
+}
+
+.eldorado-badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold-primary);
+  box-shadow: 0 0 10px var(--gold-primary);
+}
+
+.hero h1 {
+  font-size: clamp(2.1rem, 4.5vw, 3.15rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+
+.texto-dorado {
+  background: linear-gradient(135deg, #ffe066 0%, #ffb800 55%, #e59800 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitulo {
+  font-size: 1.04rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+.meta-bar {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  background: rgba(24, 27, 39, 0.85);
+  border: 1px solid var(--border-subtle);
+}
+
+.meta-pill strong {
+  color: var(--gold-bright);
+  font-weight: 800;
+}
+
+/* Cuadrícula de tarjetas */
+.grid-ejercicios {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.35rem;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.65rem 1.5rem 1.5rem;
+  border-radius: 18px;
+  background: linear-gradient(165deg, rgba(28, 31, 44, 0.9) 0%, rgba(18, 20, 29, 0.95) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.25s ease;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 5%, #ffb800 35%, #ffe066 50%, #ffb800 65%, transparent 95%);
+  opacity: 0.45;
+  transition: opacity 0.22s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 184, 0, 0.36);
+  box-shadow:
+    0 24px 55px rgba(0, 0, 0, 0.6),
+    0 0 28px rgba(255, 184, 0, 0.12);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+
+.numero {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  background: rgba(255, 184, 0, 0.12);
+  border: 1px solid rgba(255, 184, 0, 0.28);
+  padding: 0.28rem 0.68rem;
+  border-radius: 999px;
+}
+
+.categoria {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.26rem 0.62rem;
+  border-radius: 999px;
+}
+
+.card h2 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  margin-bottom: 0.6rem;
+}
+
+.card p {
+  font-size: 0.92rem;
+  line-height: 1.58;
+  color: var(--text-secondary);
+  margin-bottom: 1.35rem;
+  flex: 1;
+}
+
+.card code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84em;
+  color: var(--gold-bright);
+  background: rgba(255, 184, 0, 0.1);
+  padding: 0.1rem 0.35rem;
+  border-radius: 5px;
+}
+
+/* Botón dorado estilo El Dorado */
+.btn-abrir {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0.82rem 1.1rem;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #0e0f14;
+  background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold-primary) 55%, var(--gold-deep) 100%);
+  box-shadow: 0 8px 20px rgba(255, 184, 0, 0.22);
+  transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-abrir:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px var(--gold-glow);
+  filter: brightness(1.06);
+}
+
+.btn-abrir:active {
+  transform: translateY(0);
+}
+
+.footer {
+  margin-top: 3rem;
+  text-align: center;
+  font-size: 0.86rem;
+  color: #6b7280;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+@media (max-width: 600px) {
+  .pagina {
+    padding: 2rem 1rem 2.5rem;
+  }
+
+  .hero {
+    margin-bottom: 2rem;
+  }
+}
