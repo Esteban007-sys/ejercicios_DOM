@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicio 4 - Cambiador de color</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <main class="contenedor">
+    <label for="selector-color">Elige un color de fondo:</label>
+    <select id="selector-color">
+      <option value="">-- Selecciona un color --</option>
+      <option value="azul">Azul</option>
+      <option value="verde">Verde</option>
+      <option value="amarillo">Amarillo</option>
+      <option value="rosa">Rosa</option>
+    </select>
+
+    <!-- Esta es la tarjeta que cambiará de color -->
+    <article id="tarjeta" class="tarjeta">
+      <h2>Tarjeta dinámica</h2>
+      <p>Este texto se mantiene intacto mientras cambia el color de fondo de la tarjeta según tu selección.</p>
+    </article>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
