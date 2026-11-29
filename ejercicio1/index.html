@@ -1,19 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/estilos.css">
-    <title>Ejercicio 1</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicio 1 - Saludo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-        <main class="tarjeta">
-            <label for="inputNombre" placehlder="Escribe Tu Nombre">
-            <input type="text" id="inputNombre" placeholder="Escribe tu nombre">
-            <button type="button" id="btnSaludar">Saludar</button>
-            <p id="mensajeSaludo"></p>
-            </main>
-        <script src="js/app.js"></script>
-    </body>
+  <main class="tarjeta">
+    <span class="eldorado-badge">Ejercicio 01 · DOM</span>
+    <h1>Saludo personalizado</h1>
 
+    <div class="campo">
+      <label for="inputNombre">Tu nombre</label>
+      <input type="text" id="inputNombre" placeholder="Escribe tu nombre">
+    </div>
+
+    <button type="button" id="btnSaludar">Saludar</button>
+    <p id="mensajeSaludo"></p>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
 </html>
