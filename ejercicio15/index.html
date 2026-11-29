@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicio 15 - Gestor de tareas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <main class="contenedor">
+    <span class="eldorado-badge">Ejercicio 15 · DOM</span>
+    <header class="cabecera">
+      <h1>Gestor de tareas</h1>
+      <span class="badge-pendientes">Pendientes: <strong id="contador-pendientes">0</strong></span>
+    </header>
+
+    <!-- Formulario para crear tarea -->
+    <div class="formulario-tarea">
+      <input type="text" id="input-tarea" placeholder="Nueva tarea...">
+      <select id="select-prioridad">
+        <option value="baja">Prioridad: Baja</option>
+        <option value="media" selected>Prioridad: Media</option>
+        <option value="alta">Prioridad: Alta</option>
+      </select>
+      <button id="btn-agregar">Agregar tarea</button>
+    </div>
+
+    <p id="mensaje-error" class="error"></p>
+
+    <!-- Filtros (Reto extra) -->
+    <div class="filtros">
+      <button class="btn-filtro activo" data-filtro="todas">Todas</button>
+      <button class="btn-filtro" data-filtro="pendientes">Pendientes</button>
+      <button class="btn-filtro" data-filtro="completadas">Completadas</button>
+    </div>
+
+    <!-- Aviso dinámico al pasar el mouse (Reto extra) -->
+    <p id="info-hover" class="info-hover">Pasa el cursor sobre una tarea para ver detalles.</p>
+
+    <!-- Lista de tareas -->
+    <ul id="lista-tareas" class="lista"></ul>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

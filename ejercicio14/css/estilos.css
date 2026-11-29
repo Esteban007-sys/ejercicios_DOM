@@ -1,0 +1,286 @@
+:root {
+  --bg-base: #0b0c10;
+  --surface-inset: #0e1017;
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --gold-bright: #ffd43b;
+  --gold-primary: #ffb800;
+  --gold-deep: #d98a00;
+  --gold-glow: rgba(255, 184, 0, 0.35);
+  --text-primary: #f8fafc;
+  --text-secondary: #9ca3af;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  color: var(--text-primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 1.5rem;
+  background-color: var(--bg-base);
+  background-image:
+    radial-gradient(ellipse 75% 55% at 50% -10%, rgba(255, 184, 0, 0.22), transparent 60%),
+    radial-gradient(circle at 12% 22%, rgba(255, 162, 0, 0.14), transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba(124, 58, 237, 0.16), transparent 46%),
+    radial-gradient(circle at 82% 18%, rgba(255, 212, 59, 0.09), transparent 36%),
+    linear-gradient(180deg, #10121a 0%, #0b0c10 55%, #090a0e 100%);
+  background-attachment: fixed;
+  color-scheme: dark;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 184, 0, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 184, 0, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 35%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.contenedor {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(165deg, rgba(28, 31, 44, 0.92) 0%, rgba(18, 20, 29, 0.96) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  padding: 2.25rem 2rem;
+  border-radius: 18px;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(255, 184, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  width: 100%;
+  max-width: 520px;
+  overflow: hidden;
+}
+
+.contenedor::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 5%, #ffb800 35%, #ffe066 50%, #ffb800 65%, transparent 95%);
+}
+
+.eldorado-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.75rem;
+  margin-bottom: 0.85rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  background: rgba(255, 184, 0, 0.12);
+  border: 1px solid rgba(255, 184, 0, 0.3);
+}
+
+.eldorado-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold-primary);
+  box-shadow: 0 0 8px var(--gold-primary);
+}
+
+h1 {
+  margin: 0 0 1.25rem;
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin: 1.4rem 0 0.75rem;
+}
+
+label {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-bottom: 0.45rem;
+  color: var(--text-secondary);
+}
+
+hr {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin: 1.25rem 0;
+}
+
+input {
+  width: 100%;
+  padding: 0.8rem 0.95rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--text-primary);
+  background-color: var(--surface-inset);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input::placeholder {
+  color: #6b7280;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 0 3px rgba(255, 184, 0, 0.18);
+}
+
+.fila-gasto {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.fila-gasto input {
+  flex: 1;
+  min-width: 135px;
+}
+
+button {
+  padding: 0.8rem 1.1rem;
+  font-size: 0.94rem;
+  font-weight: 700;
+  font-family: inherit;
+  background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold-primary) 55%, var(--gold-deep) 100%);
+  color: #0e0f14;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(255, 184, 0, 0.24);
+  transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px var(--gold-glow);
+  filter: brightness(1.06);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+.error {
+  color: #fca5a5;
+  font-size: 0.85rem;
+  font-weight: 600;
+  min-height: 1.15rem;
+  margin: 0.55rem 0 0.25rem;
+}
+
+.resumen {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65rem;
+  margin-top: 0.5rem;
+}
+
+.dato {
+  background-color: var(--surface-inset);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 0.9rem 0.65rem;
+  text-align: center;
+}
+
+.dato span {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 0.35rem;
+}
+
+.dato strong {
+  font-size: 1.12rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold-bright);
+}
+
+/* Clases del reto extra */
+.negativo {
+  color: #f87171 !important;
+}
+
+.alerta-exceso {
+  color: #fca5a5;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-align: center;
+  margin: 0.85rem 0 0;
+  min-height: 0;
+}
+
+.alerta-exceso:not(:empty) {
+  padding: 0.7rem 1rem;
+  border-radius: 10px;
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(248, 113, 113, 0.4);
+}
+
+.lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.lista li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 1rem;
+  background-color: var(--surface-inset);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 3px solid var(--gold-primary);
+  border-radius: 10px;
+  color: #e2e8f0;
+  font-variant-numeric: tabular-nums;
+}
+
+.lista li strong {
+  color: var(--gold-bright);
+  font-weight: 700;
+}
+
+
+.lista li strong {
+  color: var(--gold-bright);
+  font-weight: 700;
+}

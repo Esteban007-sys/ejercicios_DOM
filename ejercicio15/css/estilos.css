@@ -1,0 +1,383 @@
+:root {
+  --bg-base: #0b0c10;
+  --surface-inset: #0e1017;
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --gold-bright: #ffd43b;
+  --gold-primary: #ffb800;
+  --gold-deep: #d98a00;
+  --gold-glow: rgba(255, 184, 0, 0.35);
+  --text-primary: #f8fafc;
+  --text-secondary: #9ca3af;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  color: var(--text-primary);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  margin: 0;
+  padding: 2.5rem 1.25rem;
+  background-color: var(--bg-base);
+  background-image:
+    radial-gradient(ellipse 75% 55% at 50% -10%, rgba(255, 184, 0, 0.22), transparent 60%),
+    radial-gradient(circle at 12% 22%, rgba(255, 162, 0, 0.14), transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba(124, 58, 237, 0.16), transparent 46%),
+    radial-gradient(circle at 82% 18%, rgba(255, 212, 59, 0.09), transparent 36%),
+    linear-gradient(180deg, #10121a 0%, #0b0c10 55%, #090a0e 100%);
+  background-attachment: fixed;
+  color-scheme: dark;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 184, 0, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 184, 0, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 35%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.contenedor {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(165deg, rgba(28, 31, 44, 0.92) 0%, rgba(18, 20, 29, 0.96) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  padding: 2.25rem 2rem;
+  border-radius: 18px;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(255, 184, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  width: 100%;
+  max-width: 620px;
+  overflow: hidden;
+}
+
+.contenedor::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 5%, #ffb800 35%, #ffe066 50%, #ffb800 65%, transparent 95%);
+}
+
+.eldorado-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.75rem;
+  margin-bottom: 0.9rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  background: rgba(255, 184, 0, 0.12);
+  border: 1px solid rgba(255, 184, 0, 0.3);
+}
+
+.eldorado-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold-primary);
+  box-shadow: 0 0 8px var(--gold-primary);
+}
+
+.cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.3rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.badge-pendientes {
+  background: rgba(255, 184, 0, 0.12);
+  border: 1px solid rgba(255, 184, 0, 0.35);
+  color: var(--gold-bright);
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.badge-pendientes strong {
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.formulario-tarea {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+input {
+  flex: 2;
+  min-width: 180px;
+  padding: 0.8rem 0.95rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--text-primary);
+  background-color: var(--surface-inset);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input::placeholder {
+  color: #6b7280;
+}
+
+select {
+  flex: 1;
+  min-width: 145px;
+  padding: 0.8rem 0.9rem;
+  font-size: 0.92rem;
+  font-family: inherit;
+  color: var(--text-primary);
+  background-color: var(--surface-inset);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 0 3px rgba(255, 184, 0, 0.18);
+}
+
+#btn-agregar {
+  padding: 0.8rem 1.2rem;
+  font-family: inherit;
+  font-size: 0.94rem;
+  background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold-primary) 55%, var(--gold-deep) 100%);
+  color: #0e0f14;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(255, 184, 0, 0.24);
+  transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+#btn-agregar:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px var(--gold-glow);
+  filter: brightness(1.06);
+}
+
+#btn-agregar:active {
+  transform: translateY(0);
+}
+
+.error {
+  color: #fca5a5;
+  font-size: 0.85rem;
+  font-weight: 600;
+  min-height: 1.15rem;
+  margin: 0.55rem 0 0.35rem;
+}
+
+.filtros {
+  display: flex;
+  gap: 0.45rem;
+  margin-bottom: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.btn-filtro {
+  padding: 0.5rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--surface-inset);
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+}
+
+.btn-filtro:hover {
+  border-color: rgba(255, 184, 0, 0.45);
+  color: var(--gold-bright);
+}
+
+.btn-filtro.activo {
+  background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold-primary) 100%);
+  color: #0e0f14;
+  border-color: transparent;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(255, 184, 0, 0.28);
+}
+
+.info-hover {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  background-color: var(--surface-inset);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-left: 3px solid var(--gold-primary);
+  padding: 0.65rem 0.9rem;
+  border-radius: 8px;
+  margin: 0 0 1.1rem;
+}
+
+.lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.tarea-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  background-color: var(--surface-inset);
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.18s ease;
+}
+
+.tarea-item:hover {
+  border-color: rgba(255, 184, 0, 0.35);
+  background-color: rgba(255, 184, 0, 0.04);
+  transform: translateX(2px);
+}
+
+.tarea-info {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.tarea-texto {
+  color: #f1f5f9;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+/* Estilo cuando la tarea está completada */
+.tarea-item.completada {
+  opacity: 0.72;
+}
+
+.tarea-item.completada .tarea-texto {
+  text-decoration: line-through;
+  color: #6b7280;
+}
+
+.etiqueta-prioridad {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.prioridad-baja {
+  background-color: rgba(34, 197, 94, 0.15);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  color: #6ee7b7;
+}
+
+.prioridad-media {
+  background-color: rgba(255, 184, 0, 0.15);
+  border: 1px solid rgba(255, 184, 0, 0.4);
+  color: #fde047;
+}
+
+.prioridad-alta {
+  background-color: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  color: #fca5a5;
+}
+
+.acciones {
+  display: flex;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.btn-completar {
+  background: rgba(34, 197, 94, 0.18);
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  color: #6ee7b7;
+  padding: 0.45rem 0.75rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-completar:hover {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+.btn-eliminar {
+  background: rgba(239, 68, 68, 0.16);
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  color: #fca5a5;
+  padding: 0.45rem 0.75rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-eliminar:hover {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+
+.btn-eliminar:hover {
+  background: #dc2626;
+  color: #ffffff;
+}

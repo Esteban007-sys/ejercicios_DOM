@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicio 13 - Galería con miniaturas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <main class="galeria">
+    <span class="eldorado-badge">Ejercicio 13 · DOM</span>
+    <h1>Galería de paisajes</h1>
+
+    <!-- Visor principal -->
+    <div class="visor-principal">
+      <img
+        id="imagen-grande"
+        src="https://picsum.photos/id/1018/800/450"
+        alt="Montañas al amanecer"
+      >
+      <h2 id="titulo-imagen">Montañas al amanecer</h2>
+    </div>
+
+    <!-- Tira de miniaturas -->
+    <div class="miniaturas">
+      <img
+        class="miniatura activa"
+        src="https://picsum.photos/id/1018/800/450"
+        alt="Montañas al amanecer"
+        data-titulo="Montañas al amanecer"
+      >
+      <img
+        class="miniatura"
+        src="https://picsum.photos/id/1015/800/450"
+        alt="Río entre valles"
+        data-titulo="Río entre valles"
+      >
+      <img
+        class="miniatura"
+        src="https://picsum.photos/id/1036/800/450"
+        alt="Nieve en la cumbre"
+        data-titulo="Nieve en la cumbre"
+      >
+      <img
+        class="miniatura"
+        src="https://picsum.photos/id/1043/800/450"
+        alt="Bosque en otoño"
+        data-titulo="Bosque en otoño"
+      >
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

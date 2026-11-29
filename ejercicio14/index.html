@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicio 14 - Calculadora de presupuesto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <main class="contenedor">
+    <span class="eldorado-badge">Ejercicio 14 · DOM</span>
+    <h1>Control de presupuesto</h1>
+
+    <!-- Presupuesto inicial -->
+    <div class="campo">
+      <label for="input-presupuesto">Presupuesto inicial ($)</label>
+      <input type="number" id="input-presupuesto" placeholder="Ej: 100000" min="0">
+    </div>
+
+    <hr>
+
+    <!-- Formulario para agregar gastos -->
+    <div class="fila-gasto">
+      <input type="text" id="input-nombre-gasto" placeholder="Gasto (Ej: Transporte)">
+      <input type="number" id="input-valor-gasto" placeholder="Valor (Ej: 5000)" min="1">
+      <button id="btn-agregar">Agregar gasto</button>
+    </div>
+
+    <p id="mensaje-error" class="error"></p>
+
+    <!-- Resumen financiero -->
+    <section class="resumen">
+      <div class="dato">
+        <span>Presupuesto</span>
+        <strong id="resumen-presupuesto">$0</strong>
+      </div>
+      <div class="dato">
+        <span>Total gastado</span>
+        <strong id="resumen-gastado">$0</strong>
+      </div>
+      <div class="dato">
+        <span>Restante</span>
+        <strong id="resumen-restante">$0</strong>
+      </div>
+    </section>
+
+    <!-- Alerta del reto extra -->
+    <p id="alerta-exceso" class="alerta-exceso"></p>
+
+    <!-- Lista de gastos -->
+    <h2>Gastos registrados</h2>
+    <ul id="lista-gastos" class="lista"></ul>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
